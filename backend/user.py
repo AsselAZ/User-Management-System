@@ -55,26 +55,59 @@ def find_id(users: list[User],searchedId: int)-> User | None:
 
 
 
-#user.append(Assel)
-#user.append(louis)
-#user.append(Moataz)
 
-for use in user:
-    print(use.get_info())
+if __name__ == '__main__':
+        
 
+    #user.append(Assel)
+    #user.append(louis)
+    #user.append(Moataz)
 
-
-#test
-print(Assel.fullname_output())
-print(Assel.address)
-Assel.update_address("42279")
-print(Assel.address)
+    for use in user:
+        print(use.get_info())
 
 
 
-result = find_id(user,12)
+    #test
+    print(Assel.fullname_output())
+    print(Assel.address)
+    Assel.update_address("42279")
+    print(Assel.address)
 
-if result is not None:
-    print(result.get_info())
-else:
-    print("user not found")
+
+
+    # result = find_id(user,1)
+
+    # if result is not None:
+    #     print(result.get_info())
+    # else:
+    #     print("user not found")
+
+
+
+    while True:
+        
+        search_id = input("id der gesucht wird").strip()
+                
+        if search_id.lower() =="exit":
+            break
+        try:
+            search_id = int(search_id)
+        except ValueError:
+            print("valid number")
+            continue
+
+        result = find_id(user,search_id)
+
+
+        if result is not None:
+            print("hi", result.get_info())
+        else:
+            print("my man the user id doesnt exist")
+
+
+
+
+
+
+                
