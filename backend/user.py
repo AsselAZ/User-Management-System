@@ -5,7 +5,8 @@ class User:
                  last_name:str,
                  email:str,
                  age:int,
-                 address:str) -> None:
+                 address:str,
+                 color:str) -> None:
         
         self.id  = id
         self.first_name = first_name
@@ -13,6 +14,7 @@ class User:
         self.email = email
         self.age = age
         self.address = address
+        self.color = color
 
     def fullname_output(self):
         return self.first_name + "-"+ self.last_name
@@ -30,16 +32,17 @@ class User:
             "last_name": self.last_name,
             "email": self.email,
             "age": self.age,
-            "address": self.address
+            "address": self.address,
+            "color":self.color
 
         }
 
 
 
 #test
-Assel = User(1,"assel","al zouabi","asselalzoabee@gmail.com",22,"köttershöhe 21")
-louis = User(2,"louis","c gualdd","louisSmallOne@gmail.com",23,"Uk resident")
-Moataz = User(3,"moataz","majd","moataz.qasem@gmail.com",18,"Jordan resident")
+Assel = User(1,"assel","al zouabi","asselalzoabee@gmail.com",22,"köttershöhe 21","green")
+louis = User(2,"louis","c gualdd","louisSmallOne@gmail.com",23,"Uk resident","orange")
+Moataz = User(3,"moataz","majd","moataz.qasem@gmail.com",18,"Jordan resident","yellow")
 
 #profitionall
 user:  list[User]= [Assel,louis,Moataz]
