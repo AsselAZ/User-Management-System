@@ -35,7 +35,7 @@ class User:
         }
 
 
-    
+
 #test
 Assel = User(1,"assel","al zouabi","asselalzoabee@gmail.com",22,"köttershöhe 21")
 louis = User(2,"louis","c gualdd","louisSmallOne@gmail.com",23,"Uk resident")
@@ -52,9 +52,6 @@ def find_id(users: list[User],searchedId: int)-> User | None:
             return user
 
     return None
-
-
-
 
 if __name__ == '__main__':
         
