@@ -1,3 +1,5 @@
+from pydantic import BaseModel
+
 class User:
     def __init__(self,
                  id:int,
@@ -104,8 +106,6 @@ if __name__ == '__main__':
             print("hi", result.get_info())
         else:
             print("my man the user id doesnt exist")
-
-
 
 
 
