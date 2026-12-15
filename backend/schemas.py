@@ -12,3 +12,12 @@ class UserCreate(BaseModel):
 
 class UserUpdateAddress(BaseModel):
     address : str
+
+
+class UserUpdate(BaseModel):
+    first_name : str
+    last_name : str
+    email : str
+    age : int
+    address : str
+    color : str

@@ -21,8 +21,18 @@ class User:
     def fullname_output(self):
         return self.first_name + "-"+ self.last_name
 
-    def update_address(self, address):
+    def update_address(self, address:str)-> None:
         self.address = address
+
+    def update_person(self,first_name:str,last_name:str,email:str
+                      ,age:int,address:str,color:str)-> None:
+        self.first_name = first_name
+        self.last_name = last_name
+        self.email = email
+        self.age = age
+        self.address = address
+        self.color = color
+
 
     #def user_info(self):
     #    return f"Id: {self.id}, first Name: {self.first_name}, lastname:{self.last_name} email : {self.email}, age : {self.age}, address: {self.address}" 
