@@ -43,16 +43,22 @@ def user_by_id(user_id: int,):
 
 
 
-@app.post("/users")
+@app.post("/users",status_code=201)
 
 def create_user(user_data : UserCreate):
 
-    data_store = User(user_data.id,user_data.first_name,
-                            user_data.last_name,user_data.email,
-                            user_data.age,user_data.address,user_data.color)
-    user.append(data_store)
+    if find_id(user,user_data.id) is not None:
+        raise HTTPException(status_code=409,detail="Der Nutzer exisitert schon")
+    else:
+
+        data_store = User(user_data.id,user_data.first_name,
+                        user_data.last_name,user_data.email,
+                        user_data.age,user_data.address,user_data.color)
+
+        user.append(data_store)
+
+        return data_store.get_info() 
     
-    return data_store.get_info()
 
 
 
