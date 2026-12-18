@@ -13,7 +13,7 @@ class UserCreate(BaseModel):
 class UserUpdateAddress(BaseModel):
     address : str
 
-
+#the class updates users
 class UserUpdate(BaseModel):
     first_name : str
     last_name : str
