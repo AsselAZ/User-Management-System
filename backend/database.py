@@ -17,3 +17,5 @@ if __name__ == "__main__":
             print("connected", result)
     except OperationalError as e:
         print(f"connection failed:{e}")
+
+    
