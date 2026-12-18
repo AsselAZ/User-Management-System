@@ -61,8 +61,6 @@ def create_user(user_data : UserCreate):
     
 
 
-
-
 #call the user id we needd 
 @app.patch("/users/{user_id}")
 #function needs to know the id of the user and address for change
