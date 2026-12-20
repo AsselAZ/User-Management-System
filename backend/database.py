@@ -1,13 +1,22 @@
-from sqlalchemy import create_engine, Column, Integer, String, text
+from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import declarative_base, sessionmaker
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
+engine =  create_engine(os.environ["DATABASE_URL"])
 
-engine = create_engine("postgresql+psycopg://postgres:1234@localhost:5432/user_management")
-
-Session = sessionmaker(engine)
+Session = sessionmaker(autocommit= False, autoflush=False, bind=engine)
 Base = declarative_base()
+
+def get_db():
+    db =Session()
+    try:
+        yield db
+    finally:
+        db.close()
 
 if __name__ == "__main__":
 
@@ -17,5 +26,3 @@ if __name__ == "__main__":
             print("connected", result)
     except OperationalError as e:
         print(f"connection failed:{e}")
-
-    
