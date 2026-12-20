@@ -1,10 +1,13 @@
 # this import is used to avoid circular imports 
 from typing import Optional
 # importing FastAPI to create the app instance
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
 from user import User, user, find_id
 from schemas import UserCreate, UserUpdateAddress, UserUpdate
+from database import  get_db
+from models import User as UserModel
 import requests
+from sqlalchemy.orm import Session
 
 app = FastAPI()
 
@@ -15,15 +18,8 @@ def read_root():
 
 @app.get("/users")
 
-def return_users():
-
-    userList = []
-    
-    for user_obj in user:
-        userList.append(user_obj.get_info())
-
-    return userList
-
+def return_users(db : Session =Depends(get_db) ):
+    return db.query(UserModel).all()
 #even faster way to write the comprehension
 # def fastestReturnOfUsers():
     
