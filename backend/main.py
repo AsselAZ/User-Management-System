@@ -28,14 +28,13 @@ def return_users(db : Session =Depends(get_db) ):
 
 @app.get("/users/{user_id}")
 
-def user_by_id(user_id: int,):
+def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
-    result = find_id(user, user_id)
+    user = db.query(UserModel).filter(UserModel.id == user_id).first()
 
-    if result is None:
-        raise HTTPException(status_code=404, detail="ID not found")
-    
-    return result.get_info()
+    if not user:
+        raise HTTPException(status_code=404,detail="User Not found")
+    return user
 
 
 
