@@ -30,9 +30,11 @@ def return_users(db : Session =Depends(get_db) ):
 
 def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
-    user = db.query(UserModel).filter(UserModel.id == user_id).first()
-
-    if not user:
+    #user = db.query(UserModel).filter(UserModel.id == user_id).first()
+    #this is better threw sqlalchemy
+    user = db.get(UserModel, user_id)
+#improvment
+    if user is None:
         raise HTTPException(status_code=404,detail="User Not found")
     return user
 
