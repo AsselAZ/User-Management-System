@@ -41,8 +41,6 @@ def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
 
 
-
-
 @app.post("/users",status_code=201)
 
 def create_user(user_data : UserCreate):
