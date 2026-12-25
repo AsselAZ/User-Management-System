@@ -10,6 +10,3 @@ if __name__ == "__main__":
 
         session.add(user_obj)
         session.commit()
-
-
-
