@@ -40,7 +40,7 @@ def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
 
 
-@app.post("/users",status_code=201)
+@app.post("/users",status_code=204)
 
 def create_user(user_data : UserCreate, db : Session = Depends(get_db)):
 
@@ -59,47 +59,55 @@ def create_user(user_data : UserCreate, db : Session = Depends(get_db)):
 
 
 
-#call the user id we needd 
-@app.patch("/users/{user_id}")
-#function needs to know the id of the user and address for change
-def New_address(user_id : int, address : UserUpdateAddress):
+@app.delete("/users/{user_id}",status_code=201)
 
-    userID = find_id(user,user_id)
-
-    if userID is None:
-        raise HTTPException(status_code=404, detail="id not found")
-
-    userID.update_address(address.address)
-
-    return userID.get_info()
-
-
-@app.delete("/users/{user_id}")
-
-def delete_user(user_id : int):
-
-# instance of found user
-    deleted_user = find_id(user,user_id)
+def delete_user(user_id : int, db : Session = Depends(get_db)):
+    existing_user  = db.get(UserModel,user_id)
 #error if not foundd 
-    if deleted_user is None:
+    if existing_user is None:
         raise HTTPException(status_code=404, detail="no User with this ID")
 
     #delete user
-    user.remove(deleted_user)
-    return deleted_user.get_info()
+    db.delete(existing_user)
+    db.commit()
+    
 
 
 @app.put("/users/{user_id}")
 
-def update_user(user_id:int,userUpdate: UserUpdate ):
+def update_user(user_id:int,userUpdate: UserUpdate,db: Session = Depends(get_db)):
 
-    #find user 
-    new_input = find_id(user, user_id)
+    new_input = db.get(UserModel, user_id)
+
     #raise error 
-    if new_input is None:
-        raise HTTPException(status_code=404, detail="No User with this ID found")
+    if new_input is  None:
+        raise HTTPException(status_code=404,detail="Der Nutzer existiert nicht")
     # update all infos
-    new_input.update_person(userUpdate.first_name,userUpdate.last_name,userUpdate.email,
-                            userUpdate.age,userUpdate.address,userUpdate.color)
-    # return
-    return new_input.get_info()
+    else:
+        new_input.first_name = userUpdate.first_name
+        new_input.last_name = userUpdate.last_name
+        new_input.email = userUpdate.email
+        new_input.age = userUpdate.age
+        new_input.address = userUpdate.address
+        new_input.color = userUpdate.color
+        db.commit()
+        db.refresh(new_input)
+        # return
+        return new_input
+
+
+
+#call the user id we needd 
+@app.patch("/users/{user_id}")
+#function needs to know the id of the user and address for change
+def New_address(user_id : int, address_data : UserUpdateAddress, db : Session = Depends(get_db)):
+    #find user
+    userID = db.get(UserModel, user_id)
+
+    if userID is None:
+        raise HTTPException(status_code=404, detail="id not found")
+
+    userID.address = address_data.address
+    db.commit()
+    db.refresh(userID)
+    return userID
