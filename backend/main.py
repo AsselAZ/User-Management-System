@@ -6,7 +6,6 @@ from user import User, user, find_id
 from schemas import UserCreate, UserUpdateAddress, UserUpdate
 from database import  get_db
 from models import User as UserModel
-import requests
 from sqlalchemy.orm import Session
 
 app = FastAPI()
@@ -43,19 +42,19 @@ def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
 @app.post("/users",status_code=201)
 
-def create_user(user_data : UserCreate):
+def create_user(user_data : UserCreate, db : Session = Depends(get_db)):
 
-    if find_id(user,user_data.id) is not None:
+    if db.get(UserModel, user_data.id) is not None:
         raise HTTPException(status_code=409,detail="Der Nutzer exisitert schon")
     else:
+        #we return create not user_data , because this is the user we saved and 
+        # createdd and want to save and not user_ddata , because its the submittedddd object by the user
+        create = UserModel(**user_data.model_dump()) 
+        db.add(create)
+        db.commit()
+        db.refresh(create)
 
-        data_store = User(user_data.id,user_data.first_name,
-                        user_data.last_name,user_data.email,
-                        user_data.age,user_data.address,user_data.color)
-
-        user.append(data_store)
-
-        return data_store.get_info() 
+    return create
     
 
 
