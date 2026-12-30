@@ -7,6 +7,7 @@ from schemas import UserCreate, UserUpdateAddress, UserUpdate
 from database import  get_db
 from models import User as UserModel
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 
 app = FastAPI()
 
@@ -40,21 +41,33 @@ def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
 
 
-@app.post("/users",status_code=204)
+@app.post("/users",status_code=201)
 
 def create_user(user_data : UserCreate, db : Session = Depends(get_db)):
 
     if db.get(UserModel, user_data.id) is not None:
         raise HTTPException(status_code=409,detail="Der Nutzer exisitert schon")
-    else:
-        #we return create not user_data , because this is the user we saved and 
-        # createdd and want to save and not user_ddata , because its the submittedddd object by the user
-        create = UserModel(**user_data.model_dump()) 
-        db.add(create)
-        db.commit()
-        db.refresh(create)
+    #guard clause 
+    new_user = UserModel(**user_data.model_dump()) 
+    db.add(new_user)
 
-    return create
+     #we return create not user_data , because this is the user we saved and 
+                # createdd and want to save and not user_ddata , because its the submittedddd object by the user
+       
+   
+
+    try:
+                   
+                   db.commit()
+
+    except IntegrityError :
+                   db.rollback()
+                   raise HTTPException(status_code=409, detail="Fehler beim Erstellen des Benutzers. Bitte überprüfen Sie die Eingabedaten.")
+
+    db.refresh(new_user)
+
+
+    return new_user
     
 
 
@@ -112,4 +125,3 @@ def New_address(user_id : int, address_data : UserUpdateAddress, db : Session = 
     db.refresh(userID)
     return userID
 
-###
