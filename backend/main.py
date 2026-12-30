@@ -1,8 +1,6 @@
 # this import is used to avoid circular imports 
-from typing import Optional
 # importing FastAPI to create the app instance
 from fastapi import FastAPI, HTTPException, Depends
-from user import User, user, find_id
 from schemas import UserCreate, UserUpdateAddress, UserUpdate
 from database import  get_db
 from models import User as UserModel
@@ -20,18 +18,13 @@ def read_root():
 
 def return_users(db : Session =Depends(get_db) ):
     return db.query(UserModel).all()
-#even faster way to write the comprehension
-# def fastestReturnOfUsers():
-    
-#     return [userobj.get_info for userobj in user]
 
 
 @app.get("/users/{user_id}")
 
 def user_by_id(user_id: int,db : Session = Depends(get_db)):
 
-    #user = db.query(UserModel).filter(UserModel.id == user_id).first()
-    #this is better threw sqlalchemy
+   
     user = db.get(UserModel, user_id)
 #improvment
     if user is None:
@@ -88,25 +81,30 @@ def delete_user(user_id : int, db : Session = Depends(get_db)):
 
 @app.put("/users/{user_id}")
 
-def update_user(user_id:int,userUpdate: UserUpdate,db: Session = Depends(get_db)):
+def update_user(user_id:int,	user_data: UserUpdate,db: Session = Depends(get_db)):
 
-    new_input = db.get(UserModel, user_id)
+    existing_user = db.get(UserModel, user_id)
 
     #raise error 
-    if new_input is  None:
+    if existing_user is  None:
         raise HTTPException(status_code=404,detail="Der Nutzer existiert nicht")
-    # update all infos
-    else:
-        new_input.first_name = userUpdate.first_name
-        new_input.last_name = userUpdate.last_name
-        new_input.email = userUpdate.email
-        new_input.age = userUpdate.age
-        new_input.address = userUpdate.address
-        new_input.color = userUpdate.color
+        # update all infos
+
+    existing_user.first_name = 	user_data.first_name
+    existing_user.last_name = 	user_data.last_name
+    existing_user.email = 	user_data.email
+    existing_user.age = 	user_data.age
+    existing_user.address = 	user_data.address
+    existing_user.color = 	user_data.color
+
+    try:
         db.commit()
-        db.refresh(new_input)
-        # return
-        return new_input
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Fehler beim Aktualisieren des Benutzers. Bitte überprüfen Sie die Eingabedaten.")
+    db.refresh(existing_user)
+    # return
+    return existing_user
 
 
 
